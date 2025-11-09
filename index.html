@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>YouTube Clone</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #181818;
+            color: #fff;
+            display: flex;
+        }
+
+        /* Sidebar menu */
+        .sidebar {
+            width: 250px;
+            background-color: #202020;
+            height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .sidebar .icon {
+            width: 50px;
+            height: 50px;
+            background-color: #404040;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        /* Main content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Search bar */
+        .search-bar {
+            background-color: #202020;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .search-bar button {
+            margin-left: 10px;
+            padding: 10px 20px;
+            background-color: #404040;
+            border: none;
+            border-radius: 4px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .search-bar button:hover {
+            background-color: #606060;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" style="position: fixed; top: 0; left: 0; overflow-y: auto;">
+        <div class="icon" style="background-image: url('https://images.seeklogo.com/logo-png/61/1/one-piece-skull-logo-png_seeklogo-613212.png'); background-size: cover; background-position: center;"></div>
+        <a href="home.html" style="color: #fff; text-decoration: none;">Home</a>
+        <p>Te podria gustar</p>
+        <p>Biblioteca</p>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content" style="margin-left: 250px; padding: 20px;">
+        <!-- Search bar -->
+        <div class="search-bar" style="background-color: #333; padding: 15px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);">
+            <img src="https://cdn-icons-png.flaticon.com/512/622/622669.png" alt="Search Icon" style="width: 32px; height: 32px; margin-right: 10px; object-fit: cover;">
+            <input type="text" placeholder="Search" style="flex: 1; padding: 12px; border: 1px solid #555; border-radius: 4px; background-color: #222; color: #fff; outline: none;">
+            <button style="margin-left: 10px; padding: 12px 20px; background-color: #555; border: none; border-radius: 4px; color: #fff; cursor: pointer; transition: background-color 0.3s;">
+                Search
+            </button>
+        </div>
+        <!-- Content area -->   
+        <div class="content">
+            <h1 style="color: #800000; text-shadow: 2px 2px 4px #000; font-size: 2.5em; text-align: center; margin-top: 20px;">
+                Welcome to YouTube Zorritas! !!
+            </h1>
+        </div>
+        <!-- Video grid -->
+        <div class="video-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin: 20px;">
+            <!-- Generate video items dynamically -->
+            <script>
+            for (let i = 1; i <= 15; i++) {
+                document.write(`
+                <div class="video-item" style="background-color: #202020; padding: 10px; border-radius: 8px; text-align: center;">
+                    <a href="https://www.youtube.com/watch?v=EHUkxgbj0TQ${i}" target="_blank" style="text-decoration: none; color: #fff;">
+                        <img src="https://pngimg.com/uploads/simpsons/simpsons_PNG88.png" alt="Video Thumbnail" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
+                        <p style="margin-top: 10px;">Video Title ${i}</p>
+                    </a>
+                </div>
+                `);
+            }
+            </script>
+        </div>
+    </div>
